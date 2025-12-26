@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.0 (2025-08-19)
+
+### Tech
+* Initial mod template setup with BepInEx framework
+* Add MinVer for version management
+* Add thunderstore.toml configuration for mod publishing
+* Add LICENSE.md and CHANGELOG.md template files
+* Basic plugin structure with HarmonyLib integration
+* Placeholder for mod-specific functionality
+
+### Features
+* Add Globbler friend fire fix
+* Add Livewire fix
+* Add Pressure Cooker fix
+* Add Prism Details fix
+* Add Cranius Dialogue fix
+* Add DMLR Battery fix
+* Add Elemental Cocktail fix
+* Add Roachard Sleep fix
+* Add Set Destination fix
+* Add Thrill of the Fight fix
+* Add Self Destruct fix
+* Add Startup Suppression
+* Add Cycler Destruction Fix
+* Add Auto Sprint Fix
