@@ -12,7 +12,7 @@ public class SparrohPlugin : BaseUnityPlugin
 {
     public const string PluginGUID = "sparroh.unofficialpatch";
     public const string PluginName = "UnofficialPatch";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.1.0";
 
     internal static new ManualLogSource Logger;
 
@@ -31,6 +31,13 @@ public class SparrohPlugin : BaseUnityPlugin
     public static ConfigEntry<bool> EnableSelfDestructFix { get; private set; }
     public static ConfigEntry<bool> EnableAutoSprintFix { get; private set; }
     public static ConfigEntry<bool> EnableCyclerDestructionFix { get; private set; }
+    public static ConfigEntry<bool> EnableHoverDirectiveFix { get; private set; }
+    public static ConfigEntry<bool> EnableImproveReplicationFix { get; private set; }
+    public static ConfigEntry<bool> EnableHoverLobbyModifierFix { get; private set; }
+    public static ConfigEntry<bool> EnableLookRotationFix { get; private set; }
+    public static ConfigEntry<bool> EnableTailwindFix { get; private set; }
+    public static ConfigEntry<bool> EnableLobbyStatusFix { get; private set; }
+    public static ConfigEntry<bool> EnableUnicodeFix { get; private set; }
 
 
     private void Awake()
@@ -38,7 +45,7 @@ public class SparrohPlugin : BaseUnityPlugin
         Logger = base.Logger;
         Config = base.Config;
 
-        EnableGlobblerFriendFireFix = Config.Bind("Modules", "Enable Globbler Friend Fire Fix", true, "Enable/disable the Globbler friend fire fix module.");
+        EnableGlobblerFriendFireFix = Config.Bind("Modules", "Enable Globbler Friend Fire Fix", false, "Enable/disable the Globbler friend fire fix module.");
         EnableLivewireFix = Config.Bind("Modules", "Enable Livewire Fix", true, "Enable/disable the Livewire fix module.");
         EnablePressureCookerFix = Config.Bind("Modules", "Enable Pressure Cooker Fix", true, "Enable/disable the Pressure Cooker fix module.");
         GlobblerPatches.IsEnabled = EnablePressureCookerFix.Value;
@@ -53,6 +60,13 @@ public class SparrohPlugin : BaseUnityPlugin
         EnableSelfDestructFix = Config.Bind("Modules", "Enable Self Destruct Fix", true, "Enable/disable the Self Destruct fix module.");
         EnableAutoSprintFix = Config.Bind("Modules", "Enable Auto Sprint Fix", true, "Enable/disable the Auto Sprint fix module.");
         EnableCyclerDestructionFix = Config.Bind("Modules", "Enable Cycler Destruction Fix", true, "Enable/disable the Cycler Destruction fix module.");
+        EnableHoverDirectiveFix = Config.Bind("Modules", "Enable Hover Directive Fix", true, "Enable/disable the Hover Directive fix module.");
+        EnableImproveReplicationFix = Config.Bind("Modules", "Enable Improve Replication Fix", true, "Enable/disable the Improve Replication fix module.");
+        EnableHoverLobbyModifierFix = Config.Bind("Modules", "Enable Hover Lobby Modifier Fix", true, "Enable/disable the Hover Lobby Modifier fix module.");
+        EnableLookRotationFix = Config.Bind("Modules", "Enable Look Rotation Fix", true, "Enable/disable the Look Rotation fix module.");
+        EnableTailwindFix = Config.Bind("Modules", "Enable Tailwind Fix", true, "Enable/disable the Tailwind fix module.");
+        EnableLobbyStatusFix = Config.Bind("Modules", "Enable Lobby Status Fix", true, "Enable/disable the Lobby Status fix module.");
+        EnableUnicodeFix = Config.Bind("Modules", "Enable Unicode Fix", true, "Enable/disable the Unicode fix module.");
 
         if (EnableStartupSuppression.Value)
         {
@@ -75,6 +89,41 @@ public class SparrohPlugin : BaseUnityPlugin
         {
             var setDestinationMethod = AccessTools.Method(typeof(NavMeshAgent), "SetDestination", new[] { typeof(UnityEngine.Vector3) });
             harmony.Patch(setDestinationMethod, new HarmonyMethod(typeof(SetDestinationFix).GetMethod("SetDestinationPrefix", BindingFlags.Public | BindingFlags.Static)));
+        }
+
+        if (EnableHoverDirectiveFix.Value)
+        {
+            HoverDirectiveFix.ApplyPatches(harmony);
+        }
+
+        if (EnableImproveReplicationFix.Value)
+        {
+            ImproveReplicationFix.ApplyPatches(harmony);
+        }
+
+        if (EnableHoverLobbyModifierFix.Value)
+        {
+            HoverLobbyModifierFix.ApplyPatches(harmony);
+        }
+
+        if (EnableLookRotationFix.Value)
+        {
+            LookRotationFix.ApplyPatches(harmony);
+        }
+
+        if (EnableTailwindFix.Value)
+        {
+            TailwindFix.ApplyPatches(harmony);
+        }
+
+        if (EnableLobbyStatusFix.Value)
+        {
+            LobbyStatusFix.ApplyPatches(harmony);
+        }
+
+        if (EnableUnicodeFix.Value)
+        {
+            UnicodeFix.ApplyPatches(harmony);
         }
 
         Logger.LogInfo($"{PluginName} loaded successfully.");

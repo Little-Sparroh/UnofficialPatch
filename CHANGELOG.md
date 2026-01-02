@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 (2026-01-02)
+
+### Features
+* Add Hover Directive Fix
+* Add Hover Lobby Modifier Fix
+* Add Improve Replication Fix
+* Add Lobby Status Fix
+* Add Look Rotation Fix
+* Add Tailwind Fix
+* Add Unicode Fix
+
 ## 1.0.0 (2025-08-19)
 
 ### Tech

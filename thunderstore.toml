@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Sparroh"
 name = "UnofficialPatch"
-description = "An unofficial mod for MycoPunk that provides a collection of bug fixes."
+description = "This mod applies various fixes to address bugs in MycoPunk. All fixes are individually toggleable via the BepInEx configuration file."
 websiteUrl = "https://github.com/Little-Sparroh/UnofficialPatch"
 containsNsfwContent = false
 

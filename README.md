@@ -20,6 +20,13 @@ This mod applies various fixes to address bugs in MycoPunk. All fixes are indivi
 - **Startup Suppression**: Suppresses excessive debug logging at game startup.
 - **Thrill of the Fight Fix**: Corrects ability selection and charging for characters, particularly Roachard.
 - **Self Destruct Fix**: Prevents enemy cores from rushing the player when critically damaged.
+- **Hover Directive Fix**: Fixes crashes related to hover directives and seeded skins by providing safe fallback values for title, icon, and description.
+- **Hover Lobby Modifier Fix**: Addresses issues with hover modifiers in the lobby interface.
+- **Improve Replication Fix**: Enhances replication reliability in multiplayer scenarios.
+- **Lobby Status Fix**: Corrects lobby visibility status display and updates in the start menu.
+- **Look Rotation Fix**: Fixes issues with object look rotation calculations.
+- **Tailwind Fix**: Corrects lightspeed stack consumption and movement speed boosting for the WideGun (Tailwind upgrade).
+- **Unicode Fix**: Adds Unicode fallback fonts to prevent display issues with special characters in text.
 
 ## Installation
 
@@ -73,10 +80,6 @@ Enable Livewire Fix = true
 - Sparroh
 - funlennysub (BepInEx template)
 - [@DomPizzie](https://twitter.com/dompizzie) (README template)
-
-## Version
-
-1.0.0
 
 ## License
 
