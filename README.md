@@ -27,6 +27,7 @@ This mod applies various fixes to address bugs in MycoPunk. All fixes are indivi
 - **Look Rotation Fix**: Fixes issues with object look rotation calculations.
 - **Tailwind Fix**: Corrects lightspeed stack consumption and movement speed boosting for the WideGun (Tailwind upgrade).
 - **Unicode Fix**: Adds Unicode fallback fonts to prevent display issues with special characters in text.
+- **Satellite Salvage Fix**: Allows the alignment terminal to spawn the point anywhere in the grid.
 
 ## Installation
 

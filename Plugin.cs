@@ -12,7 +12,7 @@ public class SparrohPlugin : BaseUnityPlugin
 {
     public const string PluginGUID = "sparroh.unofficialpatch";
     public const string PluginName = "UnofficialPatch";
-    public const string PluginVersion = "1.1.0";
+    public const string PluginVersion = "1.1.1";
 
     internal static new ManualLogSource Logger;
 
@@ -38,6 +38,7 @@ public class SparrohPlugin : BaseUnityPlugin
     public static ConfigEntry<bool> EnableTailwindFix { get; private set; }
     public static ConfigEntry<bool> EnableLobbyStatusFix { get; private set; }
     public static ConfigEntry<bool> EnableUnicodeFix { get; private set; }
+    public static ConfigEntry<bool> EnableSatelliteSalvageFix { get; private set; }
 
 
     private void Awake()
@@ -67,6 +68,7 @@ public class SparrohPlugin : BaseUnityPlugin
         EnableTailwindFix = Config.Bind("Modules", "Enable Tailwind Fix", true, "Enable/disable the Tailwind fix module.");
         EnableLobbyStatusFix = Config.Bind("Modules", "Enable Lobby Status Fix", true, "Enable/disable the Lobby Status fix module.");
         EnableUnicodeFix = Config.Bind("Modules", "Enable Unicode Fix", true, "Enable/disable the Unicode fix module.");
+        EnableSatelliteSalvageFix = Config.Bind("Modules", "Enable Satellite Salvage Fix", true, "Enable/disable the Satellite Salvage fix module.");
 
         if (EnableStartupSuppression.Value)
         {

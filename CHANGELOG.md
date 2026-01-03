@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-01-02)
+
+### Features
+* Add Satellite Salvage Fix
+
 ## 1.1.0 (2026-01-02)
 
 ### Features
